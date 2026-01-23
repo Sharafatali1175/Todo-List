@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import SearchTodo from "./components/SearchTodo";
 import FilterStatus from "./components/FilterStatus";
 import Footer from "./components/Footer";
+import UserFetcher from "./components/UserFetcher";
 
 function App() {
   const { todos, addTodo, updateTodo, deleteTodo } = useTodos();
@@ -62,7 +63,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className=" bg-gray-100">
       <Navbar />
 
       <div className="max-w-3xl mx-auto px-3 sm:px-4 py-4">
@@ -86,8 +87,8 @@ function App() {
           onDelete={handleDelete}
         />
       </div>
-
-      <Footer />
+      <UserFetcher/>
+      <Footer/>
     </div>
   );
 }
