@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+
+import { useEffect, useState, useCallback } from "react";
 import { getTodos, saveTodos } from "../utils/storage";
 
 export const useTodos = () => {
@@ -8,13 +9,23 @@ export const useTodos = () => {
     saveTodos(todos);
   }, [todos]);
 
-  const addTodo = (todo) => setTodos([...todos, todo]);
+  const addTodo = useCallback((todo) => {
+    setTodos((prevTodos) => [...prevTodos, todo]);
+  }, []);
 
-  const updateTodo = (updatedTodo) =>
-    setTodos(todos.map(t => t.id === updatedTodo.id ? updatedTodo : t));
+  const updateTodo = useCallback((updatedTodo) => {
+    setTodos((prevTodos) =>
+      prevTodos.map((t) =>
+        t.id === updatedTodo.id ? updatedTodo : t
+      )
+    );
+  }, []);
 
-  const deleteTodo = (id) =>
-    setTodos(todos.filter(t => t.id !== id));
+  const deleteTodo = useCallback((id) => {
+    setTodos((prevTodos) =>
+      prevTodos.filter((t) => t.id !== id)
+    );
+  }, []);
 
   return { todos, addTodo, updateTodo, deleteTodo };
 };
